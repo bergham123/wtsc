@@ -290,10 +290,6 @@ async function runBot(client, stopSignal) {
         if (Array.isArray(loadedMessages) && loadedMessages.length > 0) {
             messages = loadedMessages.filter(m => typeof m === "string" && m.trim().length > 0);
         }
-        if (messages.length === 0 && await fs.pathExists(MESSAGE_FILE)) {
-            const text = await fs.readFile(MESSAGE_FILE, "utf8");
-            if (text.trim()) messages = [text.trim()];
-        }
         if (messages.length === 0) { log("❌ No messages found"); process.exit(1); }
         log(`📝 ${messages.length} messages loaded`);
 
@@ -309,15 +305,18 @@ async function runBot(client, stopSignal) {
         const { dashboard, dashboardPath } = await loadDashboard();
         log(`⏩ Starting from index ${startIndex}`);
 
+        const app = await loadJSON(path.join(DATA_DIR, "app.json"), {});
+        const names = Object.fromEntries((app.contacts || []).map(c => [cleanNumber(String(c.phone)), c.name]));
         let messageCounter = 0, index = startIndex;
         while (index < cleanNumbers.length && stopSignal.isRunning) {
             const rawNumber = cleanNumbers[index], chatId = `${rawNumber}@c.us`;
             if (dashboard.sent.includes(rawNumber) || dashboard.failedList.includes(rawNumber)) {
                 log(`⏭️ ${rawNumber} already processed`); index++; continue;
             }
-            const currentMessage = MESSAGE_MODE === "random"
+            const template = MESSAGE_MODE === "random"
                 ? messages[Math.floor(Math.random() * messages.length)]
                 : messages[messageCounter++ % messages.length];
+            const currentMessage = template.replaceAll("{{name}}", names[rawNumber] || "");
             const selectedImageItem = imageItems.length > 0
                 ? imageItems[Math.floor(Math.random() * imageItems.length)] : null;
 
