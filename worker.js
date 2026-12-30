@@ -9,8 +9,11 @@ import {
   handleAddLog, handleGetLogs as handleGetSessionLogs, handleAddMessage, handleGetMessages,
   handleSendRun, handleSendStop, handleSendStatus,
   handleReplyRun, handleReplyStop, handleReplyStatus,
-  handleGetMylist, handleSaveMylist
+  handleGetMylist, handleSaveMylist,
+  handleState, handleSendNow, handleAI, runDueTasks
 } from './src/handlers.js';
+
+import { jsonResponse } from './src/helpers.js';
 
 import {
   handleAuthStatus, handleAuthCheck, handleAuthLogin,
@@ -21,6 +24,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const method = request.method;
+
+    if (url.pathname.startsWith("/api/") && !url.pathname.startsWith("/api/auth/")) {
+      const botKey = url.pathname.startsWith("/api/live/") && env.API_SECRET && request.headers.get("X-API-Key") === env.API_SECRET;
+      const token = (request.headers.get("Authorization") || "").replace("Bearer ", "");
+      if (!botKey && !(token && await env.SESSION_KV.get("sess_" + token))) return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+    }
+
+    if (url.pathname === "/api/state") return handleState(request, env);
+    if (url.pathname === "/api/send-now" && method === "POST") return handleSendNow(request, env);
+    if (url.pathname === "/api/ai" && method === "POST") return handleAI(request, env);
 
     if (url.pathname === "/" && method === "GET") {
       return new Response(HTML_PAGE, { headers: { "Content-Type": "text/html; charset=utf-8" } });
@@ -84,5 +97,9 @@ export default {
 
    
     return new Response("Not found", { status: 404 });
+  },
+
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runDueTasks(env));
   }
 };
