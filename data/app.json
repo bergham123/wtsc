@@ -5,8 +5,27 @@
   "systemPrompt": "You are an AI assistant specializing in WhatsApp automation, marketing copy, and product descriptions.",
   "user": null,
   "activeView": "chat",
-  "activeChatId": null,
-  "chats": [],
+  "activeChatId": "ch_1798660810260",
+  "chats": [
+    {
+      "id": "ch_1798660810260",
+      "title": "سمك",
+      "messages": [
+        {
+          "role": "user",
+          "text": "سمك",
+          "image": null,
+          "time": "08:00 PM"
+        },
+        {
+          "role": "ai",
+          "text": "⚠️ No API key in the Authorization header: expected \"Bearer sk-or-...\". Check that your OpenRouter API key environment variable is set",
+          "time": "08:00 PM",
+          "image": null
+        }
+      ]
+    }
+  ],
   "contacts": [
     {
       "id": "c1",
