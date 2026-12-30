@@ -52,5 +52,17 @@
       "body": "Hey {{name}}, just checking in—are you still interested in the offer we shared two days ago? Stock is running low ⏳."
     }
   ],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "tsk_1798659752820",
+      "title": "حملة واتساب مجدولة",
+      "group": "New Leads",
+      "recipients": 2,
+      "scheduledFor": "2026-12-31T19:45",
+      "delay": "15-45s",
+      "followUp48h": true,
+      "statusKey": "followup",
+      "message": "اهلا {{ name}} كيف الحال"
+    }
+  ]
 }
