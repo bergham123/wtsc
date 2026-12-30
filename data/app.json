@@ -26,7 +26,20 @@
       ]
     }
   ],
-  "contacts": [],
+  "contacts": [
+    {
+      "id": "c_17986596789680.8285634685218989",
+      "name": "Lead",
+      "phone": "212333333333",
+      "group": "New Leads"
+    },
+    {
+      "id": "c_17986596789680.6412551157191734",
+      "name": "Lead",
+      "phone": "212642284241",
+      "group": "New Leads"
+    }
+  ],
   "templates": [
     {
       "id": "t1",
