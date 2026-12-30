@@ -4,7 +4,7 @@
   "model": "Gemini Pro",
   "systemPrompt": "You are an AI assistant specializing in WhatsApp automation, marketing copy, and product descriptions.",
   "user": null,
-  "activeView": "templates",
+  "activeView": "control",
   "activeChatId": "ch_1798659446253",
   "chats": [
     {
