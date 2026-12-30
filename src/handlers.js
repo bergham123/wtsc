@@ -305,3 +305,64 @@ export async function handleSaveMylist(request, env) {
 export { handleSetStatus, handleGetStatus, handleSetQR, handleGetQR, handleAddLog, handleGetSessionLogs, handleAddMessage, handleGetMessages };
 // إعادة تصدير معالجات الجدولة
 export { handleLoadSchedule, handleSaveSchedule };
+
+// ===== NovaChat state (data/app.json) =====
+const APP_PATH = "data/app.json";
+async function readApp(env) {
+  const f = await githubEnsureFile(env, APP_PATH, "{}");
+  const cur = f.sha ? f : await githubGetFile(env, APP_PATH);
+  return { data: JSON.parse(cur.content || "{}"), sha: cur.sha };
+}
+const writeJson = async (env, path, value) => {
+  const cur = await githubGetFile(env, path);
+  await githubPutFile(env, path, JSON.stringify(value, null, 2), cur.sha, "Update " + path);
+};
+async function startSend(env, contacts, group, message) {
+  if ((await githubListActiveRuns(env, "send.yaml")).length) throw new Error("send.yaml is already running");
+  const numbers = (contacts || []).filter(c => group === "All" || c.group === group).map(c => String(c.phone).replace(/\D/g, "")).filter(Boolean);
+  if (!numbers.length) throw new Error("No contacts in this group");
+  await writeJson(env, getPath(env, "contacts"), numbers);
+  await writeJson(env, getPath(env, "messages"), [message]);
+  await githubRunWorkflowByName(env, "send.yaml");
+  return numbers.length;
+}
+export async function handleState(request, env) {
+  try {
+    const { data, sha } = await readApp(env);
+    if (request.method === "GET") return jsonResponse({ ok: true, data: data.lang ? data : null });
+    const next = await request.json();
+    const sent = new Set((data.tasks || []).filter(t => t.statusKey === "sent").map(t => t.id));
+    (next.tasks || []).forEach(t => { if (sent.has(t.id)) t.statusKey = "sent"; });
+    await githubPutFile(env, APP_PATH, JSON.stringify(next, null, 2), sha, "Update app data");
+    return jsonResponse({ ok: true });
+  } catch (err) { return jsonResponse({ ok: false, error: String(err.message || err) }, 500); }
+}
+export async function handleSendNow(request, env) {
+  try {
+    const { contacts, group, message } = await request.json();
+    return jsonResponse({ ok: true, count: await startSend(env, contacts, group, message) });
+  } catch (err) { return jsonResponse({ ok: false, error: String(err.message || err) }, 500); }
+}
+export async function handleAI(request, env) {
+  try {
+    const { system, text } = await request.json();
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + env.OPENROUTER_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "nvidia/nemotron-3-ultra-550b-a55b:free", messages: [{ role: "system", content: system || "You are a helpful assistant." }, { role: "user", content: text }] })
+    });
+    const out = await res.json();
+    if (!out.choices) throw new Error(out.error?.message || "AI error");
+    return jsonResponse({ ok: true, reply: out.choices[0].message.content });
+  } catch (err) { return jsonResponse({ ok: false, error: String(err.message || err) }, 500); }
+}
+// Cron: one due task per run
+export async function runDueTasks(env) {
+  const { data, sha } = await readApp(env);
+  const task = (data.tasks || []).find(t => t.statusKey !== "sent" && Date.parse(t.scheduledFor) <= Date.now());
+  if (!task) return;
+  await startSend(env, data.contacts, task.group, task.message);
+  task.statusKey = "sent";
+  if (task.followUp48h) data.tasks.unshift({ ...task, id: task.id + "_f", title: task.title + " (48h)", followUp48h: false, statusKey: "followup", scheduledFor: new Date(Date.now() + 48 * 3600000).toISOString().slice(0, 16) });
+  await githubPutFile(env, APP_PATH, JSON.stringify(data, null, 2), sha, "Scheduled task sent");
+}
