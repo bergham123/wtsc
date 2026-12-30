@@ -2,13 +2,13 @@ import { githubGetFile, githubPutFile } from './github.js';
 import { jsonResponse, getWorkflowPath } from './helpers.js';
 
 function userTimeToUTC(hour, minute) {
-  let utcHour = hour - 2;
+  let utcHour = hour;
   if (utcHour < 0) utcHour += 24;
   return { hour: utcHour, minute };
 }
 
 function utcToUserTime(hour, minute) {
-  let userHour = hour + 2;
+  let userHour = hour;
   if (userHour >= 24) userHour -= 24;
   return { hour: userHour, minute };
 }
