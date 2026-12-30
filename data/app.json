@@ -1,1 +1,24 @@
-{}
+{
+  "theme": "dark",
+  "lang": "en",
+  "model": "Gemini Pro",
+  "systemPrompt": "You are an AI assistant specializing in WhatsApp automation, marketing copy, and product descriptions.",
+  "user": null,
+  "activeView": "chat",
+  "activeChatId": null,
+  "chats": [],
+  "contacts": [],
+  "templates": [
+    {
+      "id": "t1",
+      "title": "Welcome Offer",
+      "body": "Hi {{name}} 👋, welcome! Enjoy 15% off your first order today. Would you like to see our latest deals?"
+    },
+    {
+      "id": "t2",
+      "title": "48-Hour Follow-up",
+      "body": "Hey {{name}}, just checking in—are you still interested in the offer we shared two days ago? Stock is running low ⏳."
+    }
+  ],
+  "tasks": []
+}
