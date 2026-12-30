@@ -1,43 +1,36 @@
 {
-  "theme": "light",
+  "theme": "dark",
   "lang": "en",
   "model": "Gemini Pro",
   "systemPrompt": "You are an AI assistant specializing in WhatsApp automation, marketing copy, and product descriptions.",
   "user": null,
   "activeView": "chat",
-  "activeChatId": "ch_1798659446253",
-  "chats": [
-    {
-      "id": "ch_1798659446253",
-      "title": "hi",
-      "messages": [
-        {
-          "role": "user",
-          "text": "hi",
-          "image": null,
-          "time": "07:37 PM"
-        },
-        {
-          "role": "ai",
-          "text": "⚠️ No API key in the Authorization header: expected \"Bearer sk-or-...\". Check that your OpenRouter API key environment variable is set",
-          "time": "07:37 PM",
-          "image": null
-        }
-      ]
-    }
-  ],
+  "activeChatId": null,
+  "chats": [],
   "contacts": [
     {
-      "id": "c_17986596789680.8285634685218989",
-      "name": "Lead",
-      "phone": "212333333333",
+      "id": "c1",
+      "name": "Youssef Bennani",
+      "phone": "+212612345678",
       "group": "New Leads"
     },
     {
-      "id": "c_17986596789680.6412551157191734",
-      "name": "Lead",
-      "phone": "212642284241",
-      "group": "New Leads"
+      "id": "c2",
+      "name": "Salma El Idrissi",
+      "phone": "+212698765432",
+      "group": "Interested"
+    },
+    {
+      "id": "c3",
+      "name": "Amine Alaoui",
+      "phone": "+212655112233",
+      "group": "Pending Payment"
+    },
+    {
+      "id": "c4",
+      "name": "Khadija Mrabet",
+      "phone": "+212661998877",
+      "group": "Interested"
     }
   ],
   "templates": [
@@ -54,15 +47,15 @@
   ],
   "tasks": [
     {
-      "id": "tsk_1798659752820",
-      "title": "حملة واتساب مجدولة",
-      "group": "New Leads",
+      "id": "tsk1",
+      "title": "Interested Leads Follow-up",
+      "group": "Interested",
       "recipients": 2,
-      "scheduledFor": "2026-12-31T19:45",
+      "scheduledFor": "2027-01-01T19:43",
       "delay": "15-45s",
       "followUp48h": true,
       "statusKey": "followup",
-      "message": "اهلا {{ name}} كيف الحال"
+      "message": "Hey {{name}}, your exclusive offer is still available with free delivery!"
     }
   ]
 }
