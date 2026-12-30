@@ -22,3 +22,6 @@ CONTACTS_PATH = "data/accounts.json"
 IMAGES_LIST_PATH = "data/images.json"          # 👈 هاد الصف جديد (كان ناقص)
 IMAGES_DIR = "images"                      # 👈 هاد الصف جديد (مجلد الصور)
 WORKER_URL = "https://managedash.velora.workers.dev"
+
+[triggers]
+crons = ["*/5 * * * *"]
