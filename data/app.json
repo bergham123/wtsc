@@ -88,17 +88,5 @@
       "body": "Hey {{name}}, just checking in—are you still interested in the offer we shared two days ago? Stock is running low ⏳."
     }
   ],
-  "tasks": [
-    {
-      "id": "tsk1",
-      "title": "Interested Leads Follow-up",
-      "group": "Interested",
-      "recipients": 2,
-      "scheduledFor": "2027-01-01T19:43",
-      "delay": "15-45s",
-      "followUp48h": true,
-      "statusKey": "sent",
-      "message": "Hey {{name}}, your exclusive offer is still available with free delivery!"
-    }
-  ]
+  "tasks": []
 }
