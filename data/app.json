@@ -90,17 +90,6 @@
   ],
   "tasks": [
     {
-      "id": "tsk1_f",
-      "title": "Interested Leads Follow-up (48h)",
-      "group": "Interested",
-      "recipients": 2,
-      "scheduledFor": "2027-01-03T19:45",
-      "delay": "15-45s",
-      "followUp48h": false,
-      "statusKey": "followup",
-      "message": "Hey {{name}}, your exclusive offer is still available with free delivery!"
-    },
-    {
       "id": "tsk1",
       "title": "Interested Leads Follow-up",
       "group": "Interested",
