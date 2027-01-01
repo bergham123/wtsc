@@ -22,6 +22,18 @@
           "text": "⚠️ No API key in the Authorization header: expected \"Bearer sk-or-...\". Check that your OpenRouter API key environment variable is set",
           "time": "08:00 PM",
           "image": null
+        },
+        {
+          "role": "user",
+          "text": "Hi",
+          "image": null,
+          "time": "07:47 PM"
+        },
+        {
+          "role": "ai",
+          "text": "⚠️ No API key in the Authorization header: expected \"Bearer sk-or-...\". Check that your OpenRouter API key environment variable is set",
+          "time": "07:47 PM",
+          "image": null
         }
       ]
     }
