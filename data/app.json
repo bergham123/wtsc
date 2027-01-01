@@ -50,32 +50,7 @@
       ]
     }
   ],
-  "contacts": [
-    {
-      "id": "c1",
-      "name": "Youssef Bennani",
-      "phone": "+212612345678",
-      "group": "New Leads"
-    },
-    {
-      "id": "c2",
-      "name": "Salma El Idrissi",
-      "phone": "+212698765432",
-      "group": "Interested"
-    },
-    {
-      "id": "c3",
-      "name": "Amine Alaoui",
-      "phone": "+212655112233",
-      "group": "Pending Payment"
-    },
-    {
-      "id": "c4",
-      "name": "Khadija Mrabet",
-      "phone": "+212661998877",
-      "group": "Interested"
-    }
-  ],
+  "contacts": [],
   "templates": [
     {
       "id": "t1",
