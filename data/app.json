@@ -5,7 +5,7 @@
   "systemPrompt": "You are an AI assistant specializing in WhatsApp automation, marketing copy, and product descriptions.",
   "user": null,
   "activeView": "chat",
-  "activeChatId": "ch_1798660810260",
+  "activeChatId": null,
   "chats": [
     {
       "id": "ch_1798660810260",
