@@ -45,3 +45,9 @@
 [2027-01-01T19:16:00.681Z] 🏁 Batch complete
 [2027-01-01T19:16:00.795Z] ✅ Script completed
 [2027-01-01T19:16:04.946Z] ❌ Failed to send to worker after 3 attempts
+[2027-01-01T19:47:12.001Z] ❌ Failed to send to worker after 3 attempts
+[2027-01-01T19:47:22.173Z] ❌ Failed to send to worker after 3 attempts
+[2027-01-01T19:47:53.030Z] 🖼️ Image sent to 212661998877
+[2027-01-01T19:48:16.890Z] 🏁 Batch complete
+[2027-01-01T19:48:17.211Z] ✅ Script completed
+[2027-01-01T19:48:21.417Z] ❌ Failed to send to worker after 3 attempts
