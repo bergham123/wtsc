@@ -68,7 +68,14 @@
       ]
     }
   ],
-  "contacts": [],
+  "contacts": [
+    {
+      "id": "c_17988336557100.8056561297193613",
+      "name": "Lead",
+      "phone": "212642284241",
+      "group": "Pending Payment"
+    }
+  ],
   "templates": [
     {
       "id": "t_1798833306441",
