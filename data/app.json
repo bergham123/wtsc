@@ -1,6 +1,6 @@
 {
   "theme": "dark",
-  "lang": "ar",
+  "lang": "en",
   "model": "Gemini Pro",
   "systemPrompt": "You are an AI assistant specializing in WhatsApp automation, marketing copy, and product descriptions.",
   "user": null,
