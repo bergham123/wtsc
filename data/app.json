@@ -53,6 +53,11 @@
   "contacts": [],
   "templates": [
     {
+      "id": "t_1798833306441",
+      "title": "Go",
+      "body": "Hi {{name}},"
+    },
+    {
       "id": "t1",
       "title": "Welcome Offer",
       "body": "Hi {{name}} 👋, welcome! Enjoy 15% off your first order today. Would you like to see our latest deals?"
